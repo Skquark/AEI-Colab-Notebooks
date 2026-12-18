@@ -38,6 +38,7 @@ NOTEBOOKS = [
     ('GaussianGPT_Colab.ipynb',      'authored'),
     ('Higgs-Audio_Colab.ipynb',      'authored'),
     ('HY-World-2.0_Colab.ipynb',     'authored'),
+    ('HY-Motion-1.0_Colab.ipynb',    'authored'),
     ('Hunyuan3D-2.1_Colab.ipynb',    'authored'),
     ('InfiniSplat_Colab.ipynb',      'authored'),
     ('InfiniteTalk_Colab.ipynb',     'authored'),

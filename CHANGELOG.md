@@ -5,6 +5,24 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed & Hardened `TRELLIS-2_Colab.ipynb` from Live Production Runs
+
+- **Runtime Metadata & Fail-Fast Python 3.12 Guard**: Updated `metadata.colab.gpuType` to **`L4`**, added a prominent top banner instructing users to set **Runtime version `2026.7` (Python 3.12)** + **L4 GPU**, and added an immediate `sys.version_info[:2] != (3, 12)` guard at the top of Step 1.
+- **Fixed Stage 2 Sparse Attention (`xformers` + `mslk`)**: Because `trellis2/modules/sparse/config.py` only accepts `['xformers', 'flash_attn', 'flash_attn_3']` (ignoring `'sdpa'` and crashing with `ModuleNotFoundError: No module named 'flash_attn'`), Step 1 now installs `xformers` + `mslk` (`--no-deps --index-url https://download.pytorch.org/whl/cu128`) and Step 3 sets `SPARSE_ATTN_BACKEND='xformers'` (plus `set_attn_backend('xformers')`) while keeping dense `ATTN_BACKEND='sdpa'` when `flash_attn` is absent (~93–101 s per `1024_cascade` GLB on L4).
+- **Fixed Step 3 `BiRefNet` `AttributeError` Crash**: Safely resolves `_BiRefNetCls = getattr(_BiRefNetMod, "BiRefNet", _BiRefNetMod)` (handling both class and module exports) with idempotent `_aei_patched` guards on `DinoV3FeatureExtractor` and `BiRefNet`.
+- **Fixed Google Drive FUSE + `safetensors` `mmap()` Deadlock**: Switched active `HF_HOME` and `HUGGINGFACE_HUB_CACHE` to local Colab NVMe SSD (`/content/hf_local`), using Google Drive strictly as cold cache synced via `rsync -a --ignore-existing` in Steps 2 & 3 (`from_pretrained` loads cleanly in ~12–15 s).
+- **Missing-Wheel Diagnostics**: Sets `ATTN_BACKEND`, `SPARSE_ATTN_BACKEND`, and `FLEX_GEMM_AUTOTUNE_CACHE_PATH` before importing `o_voxel` / `trellis2`, clears stale config modules on cell re-run, and raises a clear `ModuleNotFoundError` hint (*"Re-run Step 1 once to finish wheel install"*) if `os.execv` interrupted a `Run all` sequence.
+- **Upgraded Step 7 to Headless Batch Pipeline**: Added `INPUT_ZIP_PATH` extraction to local SSD, L4-optimal headless defaults (`1024_cascade`, `decimation_target=120000`, `texture_size=1024`, `render_turntable=False`), deterministic skip-if-exists Drive resume, and uncompressed (`ZIP_STORED`) `.zip` checkpoint packing.
+
+### Added Text-to-3D Human Motion, Multi-Action Choreography Sequencer & Audio-Beat-Synced Dance Studio (`HY-Motion-1.0_Colab.ipynb`) (Suite Now at 71 Notebooks)
+
+- **`HY-Motion-1.0_Colab.ipynb` (*Tencent HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) — Text-to-3D Human Motion, Multi-Action Choreography Sequencer & Audio-Beat-Synced Dance Studio*)**:
+  - **Dual-Variant `tencent/HY-Motion-1.0` Flow-Matching MMDiT (`HY-Motion-1.0-Lite` 0.46B & `HY-Motion-1.0` 1.0B, `arXiv:2512.23464`)**: Generates 30 FPS 3D human skeletal motions (`201-D` SMPL-H representation: 3D root translation, global body orientation, 21 local 6D joint rotations, and 3D joint positions) from natural-language prompts across 200+ action categories.
+  - **Colab T4 16 GB 4-Bit `Qwen3-8B` Optimization**: Patches `hymotion/network/text_encoders/text_encoder.py` to load `Qwen/Qwen3-8B` with `BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)` when `HY_MOTION_QUANTIZE_LLM=1`, dropping `Qwen3-8B` VRAM from `~16 GB` to `~5.2 GB` so both `HY-Motion-1.0-Lite` (`~7.5 GB` total) and `HY-Motion-1.0` (`~9.5 GB` total) fit on a free 16 GB Colab T4 GPU.
+  - **Multi-Format Cross-Notebook Export & Kinematic Controls**: Includes **In-Place Root Lock** (zeroes horizontal `[X, Z]` root drift for game-engine capsule controllers), **Kinematic Foot-Contact Anti-Skate Clamping**, and exports **`.bvh`** (22-bone SMPL-H/Mixamo hierarchy for `Make-It-Animatable`, Blender, Unity, Unreal), **`.fbx`** (wooden mannequin via `fbx-sdk`), **`.npz`** (`poses`, `trans`, `Rh`, `keypoints3d` for `LHM++`), **`.glb`** (3D multi-snapshot skeletal pose trail with floor trajectory ribbon), and **`.mp4`** (`30 FPS` H.264 preview).
+  - **Multi-Action Choreography Sequencer & Geodesic Motion Stitcher**: Chains 2–6 sequential action prompts into continuous long-horizon choreography (`15s–45s`) using **Root-Trajectory `[X, Z]` Continuity Alignment** and **Geodesic Cosine/SLERP Cross-Fade Blending**.
+  - **Music & Audio-Beat-Synced 3D Dance Studio**: Scans `/content/drive/MyDrive/AEI_TTS_Out` for songs from `ACE-Step` and `MiniMax-Music3`, detects BPM tempo and onset peak grids, locks 3D dance cadence (`0.5x / 1.0x / 2.0x`), renders a 2-panel diagnostic beat-grid & 3D joint velocity plot, and muxes the audio into a synchronized `.mp4` + `.bvh`.
+
 ### Added Semantic 3D Mesh Part Segmentation, Amodal Part Completion & Exploded-View Kitbashing Studio (`Hunyuan3D-Part_Colab.ipynb`) (Suite Now at 70 Notebooks)
 
 - **`Hunyuan3D-Part_Colab.ipynb` (*Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` — Semantic 3D Mesh Part Segmentation, Amodal Part Completion & Exploded-View Kitbashing Studio*)**:

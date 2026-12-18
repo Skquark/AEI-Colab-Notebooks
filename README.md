@@ -30,6 +30,7 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [SplatTransform — 3DGS post-processor (PlayCanvas, MIT)](#splattransform--3dgs-post-processor-playcanvas-mit)
 - [SkinTokens — Mesh to Rig with TokenRig (VAST-AI, MIT)](#skintokens--mesh-to-rig-with-tokenrig-vast-ai-mit)
 - [Make-It-Animatable (MIA v2 & v1) — Sub-Second 3D Character & 3DGS Auto-Rigging, Skinning & Mixamo Motion Studio (MIT)](#make-it-animatable-mia-v2--v1--sub-second-3d-character--3dgs-auto-rigging-skinning--mixamo-motion-studio-mit)
+- [HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) — Text-to-3D Human Motion, Multi-Action Choreography Sequencer & Audio-Beat-Synced Dance Studio](#hy-motion-10-lite-046b--10b--text-to-3d-human-motion-multi-action-choreography-sequencer--audio-beat-synced-dance-studio)
 - [Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` — Semantic 3D Mesh Part Segmentation, Amodal Part Completion & Exploded-View Kitbashing Studio](#hunyuan3d-part-p3-sam--x-part--partcrafter--semantic-3d-mesh-part-segmentation-amodal-part-completion--exploded-view-kitbashing-studio)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
@@ -175,11 +176,13 @@ Each release is ~40 MB. The main notebook auto-detects your GPU and downloads th
 
 Self-contained Colab studio for **Microsoft's** [`microsoft/TRELLIS.2-4B`](https://huggingface.co/microsoft/TRELLIS.2-4B) ([GitHub](https://github.com/microsoft/TRELLIS.2)) — the #1 most-downloaded open-weight 3D generative model on Hugging Face. TRELLIS.2 introduces a field-free **O-Voxel (Omni-Voxel)** representation that handles open surfaces, non-manifold geometry, and internal structures natively while synthesizing full **4-channel PBR textures** (Base Color, Metallic, Roughness, Opacity) with `<100ms` CUDA mesh extraction (`cumesh` + `o_voxel`).
 
-- **Instant Prebuilt CUDA Wheel Stack**: Reuses our precompiled GitHub Release wheels (`o_voxel`, `cumesh`, `flex_gemm`, `nvdiffrec_render`) for **T4 (`sm75`)**, **L4 (`sm89`)**, and **A100 (`sm80`)** — zero CUDA compilation wait time.
-- **Two Workflows in Step 4 Gradio UI**:
-  1. **Image-to-3D O-Voxel PBR Generation** (`Trellis2ImageTo3DPipeline`): Supports `512`, `1024_cascade` (default), and `1536_cascade` resolutions, exporting PBR `.glb`, `.obj`, native `.vxz` O-Voxel grids, and turntable `.mp4` previews.
+- **Recommended Runtime**: **Runtime → Change runtime type → Runtime version: `2026.7` (Python 3.12)** + **L4 GPU** (`1024_cascade` + `low_vram=True` runs cleanly with `xformers` + `mslk` sparse attention at ~93–101 s/asset). Step 1 includes a fail-fast Python 3.12 guard matching the prebuilt `cp312` CUDA wheels (`wheels-l4-v1.1`, `wheels-t4-v1.1`, `wheels-a100-v1.1`) and installs `xformers` + `mslk` from the PyTorch `cu128` wheel index.
+- **Deadlock-Free Local NVMe Cache**: Uses Google Drive strictly as cold storage (`rsync`ed to `/content/hf_local` in Steps 2 & 3) so `safetensors` `mmap()` never deadlocks on Drive FUSE and `from_pretrained` loads in ~12–15 s.
+- **Two Workflows in Step 4 Gradio UI + Step 7 Headless Batch Mode**:
+  1. **Image-to-3D O-Voxel PBR Generation** (`Trellis2ImageTo3DPipeline`): Supports `512`, `1024_cascade` (default), and `1536_cascade` resolutions, exporting PBR `.glb` and turntable `.mp4` previews.
   2. **Untextured Mesh PBR Texturing** (`Trellis2TexturingPipeline`): Upload any existing `.glb` / `.obj` / `.ply` mesh + reference image to bake 1K–4K PBR textures.
-- **Ungated & Low-VRAM Ready**: Automatic ungated fallbacks for `DinoV3FeatureExtractor` (`camenduru/dinov3-vitl16-pretrain-lvd1689m`) and `BiRefNet` (`ZhengPeng7/BiRefNet`) plus `low_vram` sub-model offloading (`keep_model_loaded=False`) for 16 GB T4 and 24 GB L4 GPUs. **MIT License (commercial-OK).**
+  3. **Headless Batch Pipeline (Step 7)**: Skip Gradio (run Steps 1 → 2 → 3 → 7) to extract a `.zip` of input images to local SSD, batch-generate `.glb` assets directly to Drive (`1024_cascade`, `decimation_target=120000`, `texture_size=1024`, skip-if-exists resume), and pack an uncompressed `.zip` checkpoint.
+- **Ungated & Low-VRAM Ready**: Safe ungated fallbacks for `DinoV3FeatureExtractor` (`camenduru/dinov3-vitl16-pretrain-lvd1689m`) and `BiRefNet` (`ZhengPeng7/BiRefNet`) plus `low_vram` sub-model offloading for 16 GB T4 and 24 GB L4 GPUs. **MIT License (commercial-OK).**
 
 ---
 
@@ -1386,6 +1389,24 @@ And two Colab / T4 toggles:
 
 ---
 
+## HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) — Text-to-3D Human Motion, Multi-Action Choreography Sequencer & Audio-Beat-Synced Dance Studio
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/HY-Motion-1.0_Colab.ipynb)
+
+Generate 30 FPS 3D human skeletal motions (`201-D` SMPL-H representation: 3D root translation, global body orientation, 21 local 6D joint rotations, and 3D joint positions) from natural-language prompts across 200+ motion categories (locomotion, combat/martial arts, sports, acrobatics, dance, social gestures), stitch multi-action choreography timelines, synchronize 3D dance routines to musical beats from `ACE-Step` / `MiniMax-Music3`, and export ready-to-retarget `.bvh`, `.fbx`, `.npz`, `.glb` pose trails, and `.mp4` animations for `Make-It-Animatable` and `LHM++`.
+
+- **Upstream Models & T4 16GB Optimization**:
+  1. **`tencent/HY-Motion-1.0-Lite` (`0.46B` Flow-Matching MMDiT, [`arXiv:2512.23464`](https://arxiv.org/abs/2512.23464))**: Fast 50-step ODE solver (`dopri5`) text-to-motion synthesis.
+  2. **`tencent/HY-Motion-1.0` (`1.0B` Full Flagship MMDiT)**: Trained with three-stage pre-training (`3,000+` hours of motion data), fine-tuning (`400` hours high-fidelity 3D motion), and reinforcement learning (`RLHF` + physical reward verification).
+  3. **Colab T4 16 GB 4-Bit `Qwen3-8B` Patch**: Upstream `HYTextModel` loads `Qwen/Qwen3-8B` in `bfloat16` (`~16 GB VRAM` alone), normally requiring 24–26 GB VRAM. This notebook patches `hymotion/network/text_encoders/text_encoder.py` to support **4-bit `NF4` `BitsAndBytesConfig` (`bitsandbytes`)** (`HY_MOTION_QUANTIZE_LLM=1`), reducing `Qwen3-8B` VRAM to `~5.2 GB` so both `HY-Motion-1.0-Lite` (`~7.5 GB` total) and `HY-Motion-1.0` (`~9.5 GB` total) fit comfortably on a free 16 GB Colab T4 GPU.
+- **4-Tab Gradio 5.49.1 Studio**:
+  - **Tab 1 — Text-to-3D Motion Studio (`Lite 0.46B` & `1.0B`)**: 12 curated action presets (Martial Arts Spinning Kick, Hip-Hop Dance Groove, Parkour Vault, Sword Combo, Stealth Walk, Basketball Crossover, Ballet Pirouette, Backflip, etc.), **In-Place Root Lock** (for game-engine capsule controllers), **Kinematic Foot-Contact Anti-Skate Clamping**, and multi-format export (`.bvh` 22-bone hierarchy, `.fbx` wooden mannequin via `fbx-sdk`, `.npz` SMPL-H dictionary for `LHM++`, `.glb` 3D skeletal pose trail, and `.mp4` 30 FPS animation).
+  - **Tab 2 — Multi-Action Choreography Sequencer & Geodesic Motion Stitcher**: Chain 2 to 6 sequential action prompts into a continuous long-horizon sequence (`15s–45s`) using **Root-Trajectory `[X, Z]` Continuity Alignment** and **Geodesic Cosine/SLERP Cross-Fade Blending**.
+  - **Tab 3 — Music & Audio-Beat-Synced 3D Dance Studio**: Cross-notebook audio picker (`/content/drive/MyDrive/AEI_TTS_Out`), automatic BPM tempo & onset peak detector, `0.5x / 1.0x / 2.0x` cadence lock, 2-panel diagnostic beat-grid & 3D joint velocity plot, and audio-muxed `.mp4` + `.bvh` export.
+  - **Tab 4 — Batch Game Locomotion Pack Builder**: Generate complete game-ready locomotion & combat `.bvh` + `.npz` `.zip` archives from multi-line prompt lists.
+
+---
+
 ## Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` — Semantic 3D Mesh Part Segmentation, Amodal Part Completion & Exploded-View Kitbashing Studio
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/Hunyuan3D-Part_Colab.ipynb)
@@ -2531,6 +2552,7 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | TextureMapPrep | [prs-eth/Marigold](https://github.com/prs-eth/Marigold) · [EnVision-Research/Lotus](https://github.com/EnVision-Research/Lotus) | [prs-eth/marigold-depth-hr-v1-1](https://huggingface.co/prs-eth/marigold-depth-hr-v1-1) · [jingheya/Lotus-2](https://huggingface.co/jingheya/Lotus-2) · [huawei-bayerlab/marigold-v2-0](https://huggingface.co/huawei-bayerlab/marigold-v2-0) | — |
 | SkinTokens (TokenRig) | [VAST-AI-Research/SkinTokens](https://github.com/VAST-AI-Research/SkinTokens) | [VAST-AI/SkinTokens](https://huggingface.co/VAST-AI/SkinTokens) | [arXiv 2602.04805](https://arxiv.org/abs/2602.04805) |
 | Make-It-Animatable (MIA v2 & v1) | [jasongzy/Make-It-Animatable](https://github.com/jasongzy/Make-It-Animatable) | [jasongzy/Make-It-Animatable](https://huggingface.co/jasongzy/Make-It-Animatable) | [arXiv 2411.18197](https://arxiv.org/abs/2411.18197) |
+| HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) | [Tencent-Hunyuan/HY-Motion-1.0](https://github.com/Tencent-Hunyuan/HY-Motion-1.0) | [tencent/HY-Motion-1.0](https://huggingface.co/tencent/HY-Motion-1.0) · [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) · [openai/clip-vit-large-patch14](https://huggingface.co/openai/clip-vit-large-patch14) | [arXiv 2512.23464](https://arxiv.org/abs/2512.23464) |
 | Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` | [Tencent-Hunyuan/Hunyuan3D-Part](https://github.com/Tencent-Hunyuan/Hunyuan3D-Part) · [wgsxm/PartCrafter](https://github.com/wgsxm/PartCrafter) | [tencent/Hunyuan3D-Part](https://huggingface.co/tencent/Hunyuan3D-Part) · [facebook/sonata](https://huggingface.co/facebook/sonata) · [wgsxm/PartCrafter](https://huggingface.co/wgsxm/PartCrafter) | [arXiv 2509.06784](https://arxiv.org/abs/2509.06784) · [arXiv 2509.08643](https://arxiv.org/abs/2509.08643) |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
