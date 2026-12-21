@@ -72,6 +72,7 @@ NOTEBOOKS = [
     ('Notebook_Generator.ipynb',      'authored'),
     ('OpenVoice-V2_Colab.ipynb',      'authored'),
     ('Pi3X_Colab.ipynb',             'authored'),
+    ('PartUV_PBR_Baker_Colab.ipynb', 'authored'),
     ('Pixal3D_Colab.ipynb',          'preexisting'),
     ('Pixal3D_Wheel_Builder.ipynb',  'preexisting'),
     ('Qwen-Image-2.1_Colab.ipynb',   'authored'),

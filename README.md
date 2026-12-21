@@ -35,6 +35,7 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [Hunyuan BPT — Artist-Created 3D Retopology & Asset Optimization Studio (Tencent-Hunyuan, ⚠️ territory-excluded)](#hunyuan-bpt--artist-created-3d-retopology--asset-optimization-studio-tencent-hunyuan--territory-excluded)
 - [LATO.2 — Controllable Vertex-Budget 3D Retopology, Game LOD Pyramid & Image2Mesh Studio (Meshy AI / HUST / TUM, MIT)](#lato2--controllable-vertex-budget-3d-retopology-game-lod-pyramid--image2mesh-studio-meshy-ai--hust--tum-mit)
 - [DeepMesh — DPO RL-Aligned Artist-Mesh Retopology Studio (Tsinghua / ShengShu, ICCV 2025, MIT/Apache-2.0)](#deepmesh--dpo-rl-aligned-artist-mesh-retopology-studio-tsinghua--shengshu-iccv-2025-mitapache-20)
+- [PartUV + High-to-Low PBR Texture Baker — Semantic UV Unwrapping & Game-Ready Asset Studio (SIGGRAPH Asia 2025, Apache-2.0)](#partuv--high-to-low-pbr-texture-baker--semantic-uv-unwrapping--game-ready-asset-studio-siggraph-asia-2025-apache-20)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
 - [GauStudio — 3DGS to Mesh via TSDF (MIT + INRIA mixed)](#gaustudio--3dgs-to-mesh-via-tsdf-mit--inria-mixed)
@@ -1473,6 +1474,21 @@ DPO reinforcement-learning-aligned autoregressive artist-mesh generator ([`zhaor
 
 ---
 
+## PartUV + High-to-Low PBR Texture Baker — Semantic UV Unwrapping & Game-Ready Asset Studio (SIGGRAPH Asia 2025, Apache-2.0)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/PartUV_PBR_Baker_Colab.ipynb)
+
+Closes the final gap between high-poly AI generation (`TRELLIS-2`, `Hunyuan3D-2.1`, `TripoSplat`) and clean low-poly retopology (`LATO.2`, `DeepMesh`, `Hunyuan-BPT`): unwraps clean, semantic minimal-chart artist UV seams using **[`EricWang12/PartUV`](https://github.com/EricWang12/PartUV)** + **[`mikaelaangel/partfield-ckpt`](https://huggingface.co/mikaelaangel/partfield-ckpt)** ([`arXiv:2511.16659`](https://arxiv.org/abs/2511.16659), **Apache-2.0**), then bakes full PBR maps from High-Poly → Low-Poly via **Headless Blender 4.2 LTS Cycles** (with a built-in pure-Python Barycentric UV baker fallback).
+
+- **Free Colab T4 Ready (`~3–5 GB VRAM`, Zero C++ Compilation)**: Uses prebuilt `partuv==0.1.2` PyPI wheels (`cp39`–`cp313`), a pure-PyTorch `torch_scatter` shim (`scatter_mean`/`scatter_max` via `scatter_reduce_`), and Drive-cached portable headless Blender 4.2 LTS.
+- **4-Tab Gradio 5.49.1 Studio + Step 7 Paired Batch**:
+  - **Tab 1 — Complete Pipeline (`PartUV` + High-to-Low PBR Bake)**: Auto-aligns low-poly & high-poly bounds, unwraps semantic UVs, bakes **BaseColor, Tangent-Space Normal (`OpenGL +Y` / `DirectX -Y`), Roughness, Metallic (via Emission reroute), AO, and glTF ORM**, applies `16 px` seam gutter dilation, and exports a self-contained game-ready **PBR `.glb`** + texture pack `.zip`.
+  - **Tab 2 — Standalone PartUV Semantic UV Unwrapper & 3D Checkerboard Inspector**.
+  - **Tab 3 — Standalone High-to-Low PBR Baker (Bring Your Own UVs)**.
+  - **Tab 4 & Step 7 — Paired Batch Pipeline**: Matches High-Poly (`TRELLIS2_Batch`) and Low-Poly (`LATO2_Batch` / `DeepMesh_Batch` / `Hunyuan_BPT_Batch`) folders or `.zip`s by asset stem, saves PBR `.glb`s directly to Drive with skip-if-exists resume, emits `partuv_bake_metrics.csv`, and packs a `ZIP_STORED` checkpoint archive.
+
+---
+
 ## SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SuGaR_Colab.ipynb)
@@ -2605,6 +2621,7 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | Hunyuan BPT (Artist-Topology Retopology) | [Tencent-Hunyuan/bpt](https://github.com/Tencent-Hunyuan/bpt) | [whaohan/bpt](https://huggingface.co/whaohan/bpt) · [spaces/whaohan/bpt](https://huggingface.co/spaces/whaohan/bpt) | [arXiv 2411.07025](https://arxiv.org/abs/2411.07025) |
 | LATO.2 (Vertex + Topology Flow, MIT) | [LoHhhha/LATO.2](https://github.com/LoHhhha/LATO.2) | [0x4c48/LATO.2](https://huggingface.co/0x4c48/LATO.2) · [spaces/0x4c48/lato2-mesh-generation](https://huggingface.co/spaces/0x4c48/lato2-mesh-generation) | [arXiv 2607.10623](https://arxiv.org/abs/2607.10623) |
 | DeepMesh (551M DPO Artist Mesh, MIT/Apache-2.0) | [zhaorw02/DeepMesh](https://github.com/zhaorw02/DeepMesh) | [zzzrw/DeepMesh](https://huggingface.co/zzzrw/DeepMesh) | [arXiv 2503.15265](https://arxiv.org/abs/2503.15265) |
+| PartUV + High-to-Low PBR Baker (SIGGRAPH Asia 2025, Apache-2.0) | [EricWang12/PartUV](https://github.com/EricWang12/PartUV) | [mikaelaangel/partfield-ckpt](https://huggingface.co/mikaelaangel/partfield-ckpt) | [arXiv 2511.16659](https://arxiv.org/abs/2511.16659) |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
 | GauStudio | [GAP-LAB-CUHK-SZ/gaustudio](https://github.com/GAP-LAB-CUHK-SZ/gaustudio) | — | [arXiv 2403.19632](https://arxiv.org/abs/2403.19632) |

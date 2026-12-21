@@ -5,6 +5,13 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added `PartUV_PBR_Baker_Colab.ipynb` — Neural Semantic UV Unwrapping & High-to-Low PBR Texture Baker (Suite Now at 75 Notebooks)
+
+- **`PartUV_PBR_Baker_Colab.ipynb` (*PartUV + High-to-Low PBR Texture Baker*, SIGGRAPH Asia 2025, `arXiv:2511.16659`, Apache-2.0)**:
+  - **Free Colab T4 Ready (`~3–5 GB VRAM`, `metadata.colab.gpuType = "T4"`)**: Installs prebuilt `partuv==0.1.2` PyPI wheels (`cp39`–`cp313`), injects an exact PyTorch 2.x `torch_scatter` shim (`scatter_mean` & `scatter_max` via `scatter_reduce_`), caches `mikaelaangel/partfield-ckpt/model_objaverse.ckpt` (~1.24 GB) on NVMe SSD synced with Drive via `rsync`, and installs Drive-cached portable headless **Blender 4.2 LTS** (working across Python 3.11/3.12/3.13 without `bpy` wheel lock-in).
+  - **Complete Production UV + PBR Baker Pipeline**: Pairs dense textured High-Poly meshes (`TRELLIS-2`, `Hunyuan3D-2.1`, `TripoSplat`) with clean Low-Poly retopology (`LATO.2`, `DeepMesh`, `Hunyuan-BPT`), auto-aligns bounding boxes, generates minimal-chart semantic UVs via PartUV + PartField, and bakes **BaseColor, Tangent-Space Normal (`OpenGL +Y` / `DirectX -Y`), Roughness, Metallic (via Cycles Emission reroute), Ambient Occlusion, and glTF 2.0 ORM** with `16 px` UV gutter dilation and a built-in pure-Python barycentric UV baker fallback.
+  - **4-Tab Gradio 5.49.1 Studio + Step 7 Paired Batch**: Complete Unwrap+Bake Pipeline, Standalone PartUV Unwrapper with 3D Checkerboard preview, Bring-Your-Own-UVs Baker, and Paired High/Low Folder & `.zip` Batch Processor with `partuv_bake_metrics.csv` and `ZIP_STORED` checkpoints.
+
 ### Added Commercial-Friendly 3D Retopology & LOD Studios: `LATO-2_Colab.ipynb` (MIT) & `DeepMesh_Colab.ipynb` (MIT/Apache-2.0) (Suite Now at 74 Notebooks)
 
 - **`LATO-2_Colab.ipynb` (*LATO.2 — Controllable Vertex-Budget 3D Retopology, Game LOD Pyramid & Image2Mesh Studio*, `arXiv:2607.10623`, MIT)**:
