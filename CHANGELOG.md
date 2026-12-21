@@ -5,6 +5,13 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added `UltraShape-1.0_Colab.ipynb` — High-Fidelity 3D Geometric Detail Refinement Studio (Suite Now at 77 Notebooks)
+
+- **`UltraShape-1.0_Colab.ipynb` (*UltraShape 1.0 — Scalable Voxel-Anchored 3D Geometric Refinement Studio*, `PKU-YuanGroup/UltraShape-1.0`, `arXiv:2512.21185`, ⚠️ Tencent Hunyuan 3D 2.1 Community License)**:
+  - **Free Colab T4 (15 GB) & L4/A100 Auto-Presets (Zero CUDA Compilation)**: Injects bit-accurate pure-PyTorch `flash_attn.flash_attn_varlen_func` (via PyTorch SDPA + T4 `sm_75` kernel guard) and `cubvh.sparse_marching_cubes` (`skimage.measure.marching_cubes` on tight active-voxel bounds) shims; casts `infinith/UltraShape/ultrashape_v1.pt` (~7.37 GB FP32 → ~3.7 GB FP16/BF16) on CPU before `pipeline.enable_model_cpu_offload()` so **T4 Low-VRAM (`8,192` tokens, `384³` octree)** runs in `~9–11 GB` while auto-unlocking **L4 Balanced (`16,384` tokens, `512³`)** and **A100 Ultra (`32,768` tokens, `640³`)**.
+  - **Local NVMe SSD Weight Sync + Production Geometry Controls**: Caches `ultrashape_v1.pt` and `facebook/dinov2-large` in Google Drive (`AEI_3D_Cache/UltraShape`) and syncs to local NVMe SSD (`/content/ultrashape_local` & `/content/hf_local`) via `rsync`, restores exact original world scale & centroid after `[-0.99, 0.99]` normalization, supports optional coarse vertex-color projection, and renders a **3-Panel Dark-Mode Clay Comparison PNG** with detail gain, Chamfer/Hausdorff delta, and watertight telemetry.
+  - **4-Tab Gradio 5.49.1 Studio + Step 7 Paired Batch**: Geometric Detail Refinement Studio (with cross-notebook Drive mesh picker & auto-`rembg` alpha matte), **Multi-Seed Detail Arena**, **`128³` Voxel Anchor Coverage Inspector**, and Step 7 paired `(image, mesh)` folder/`.zip` batch refinement with skip-if-exists resume, `ultrashape_metrics.csv`, and `ZIP_STORED` checkpoint archives.
+
 ### Added `All-Quad_Retopology_Colab.ipynb` — Multi-Engine All-Quad Retopology Studio (Suite Now at 76 Notebooks)
 
 - **`All-Quad_Retopology_Colab.ipynb` (*Multi-Engine Field-Aligned All-Quad Retopology Studio*, Free Colab T4 / CPU Ready, Zero C++ Compilation)**:

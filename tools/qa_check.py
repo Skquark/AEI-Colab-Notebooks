@@ -90,6 +90,7 @@ NOTEBOOKS = [
     ('TTS_Voice_Library.ipynb',      'authored'),
     ('TextureMapPrep_Colab.ipynb',    'authored'),
     ('TripoSplat_Colab.ipynb',       'authored'),
+    ('UltraShape-1.0_Colab.ipynb',   'authored'),
     ('VoxCPM2_Colab.ipynb',          'authored'),
     ('Video_PostProcessor_Director_Colab.ipynb', 'authored'),
     ('Wan-VACE_Colab.ipynb',         'authored'),

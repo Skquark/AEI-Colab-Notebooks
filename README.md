@@ -37,6 +37,7 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [DeepMesh — DPO RL-Aligned Artist-Mesh Retopology Studio (Tsinghua / ShengShu, ICCV 2025, MIT/Apache-2.0)](#deepmesh--dpo-rl-aligned-artist-mesh-retopology-studio-tsinghua--shengshu-iccv-2025-mitapache-20)
 - [PartUV + High-to-Low PBR Texture Baker — Semantic UV Unwrapping & Game-Ready Asset Studio (SIGGRAPH Asia 2025, Apache-2.0)](#partuv--high-to-low-pbr-texture-baker--semantic-uv-unwrapping--game-ready-asset-studio-siggraph-asia-2025-apache-20)
 - [All-Quad Retopology Studio — Multi-Engine Field-Aligned Quad Remesher (`QuadWild bi-MDF` + `Blender 4.2 QuadriFlow` + `Instant Meshes` + `Catmull-Clark`)](#all-quad-retopology-studio--multi-engine-field-aligned-quad-remesher-quadwild-bi-mdf--blender-42-quadriflow--instant-meshes--catmull-clark)
+- [UltraShape 1.0 — High-Fidelity 3D Geometric Detail Refinement Studio (PKU-YuanGroup, ⚠️ territory-excluded)](#ultrashape-10--high-fidelity-3d-geometric-detail-refinement-studio-pku-yuangroup--territory-excluded)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
 - [GauStudio — 3DGS to Mesh via TSDF (MIT + INRIA mixed)](#gaustudio--3dgs-to-mesh-via-tsdf-mit--inria-mixed)
@@ -1514,6 +1515,21 @@ Converts dense AI triangle soups (`TRELLIS-2`, `Hunyuan3D-2.1`, `TripoSplat`, sc
 
 ---
 
+## UltraShape 1.0 — High-Fidelity 3D Geometric Detail Refinement Studio (PKU-YuanGroup, ⚠️ territory-excluded)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/UltraShape-1.0_Colab.ipynb)
+
+Scalable voxel-anchored 3D geometric super-resolution powered by **[`PKU-YuanGroup/UltraShape-1.0`](https://github.com/PKU-YuanGroup/UltraShape-1.0)** ([`arXiv:2512.21185`](https://arxiv.org/abs/2512.21185), weights: **[`infinith/UltraShape`](https://huggingface.co/infinith/UltraShape)** `ultrashape_v1.pt`, ~7.37 GB). Takes any coarse 3D mesh (`Hunyuan3D-2.1`, `TRELLIS-2`, `TripoSplat`, `Hunyuan3D-Part`, or an artist blockout) + a reference image, anchors `128³` 3D RoPE voxel queries on the coarse surface, and runs a 3D refinement DiT + FlashVDM ShapeVAE + DINOv2-Large (`1022×1022`) to sculpt crisp, high-resolution surface details (`384³–640³` octree). *(⚠️ Governed by the Tencent Hunyuan 3D 2.1 Community License Agreement — territory-excluded in EU, UK, and South Korea.)*
+
+- **Free Colab T4 (15 GB) & L4/A100 Auto-Presets (Zero CUDA Compilation)**: Casts weights on CPU before `pipeline.enable_model_cpu_offload()` (avoiding upstream's FP32 GPU load spike so `T4 Low-VRAM` runs in `~9–11 GB`), injects bit-accurate pure-PyTorch `flash_attn.flash_attn_varlen_func` (SDPA) and `cubvh.sparse_marching_cubes` (`skimage`) shims, and `rsync`s Drive-cached weights (`AEI_3D_Cache/UltraShape`) to fast local NVMe SSD (`/content/ultrashape_local`).
+- **4-Tab Gradio 5.49.1 Studio + Step 7 Paired Batch**:
+  - **Tab 1 — Geometric Detail Refinement Studio**: Cross-notebook Drive coarse mesh picker (`AEI_3D_Out`), auto-background removal (`RGBA` matte), GPU VRAM presets (`T4 Low-VRAM` / `L4 Balanced` / `A100 Ultra`), exact world-scale restoration, optional coarse color projection, 3-panel Before/After Clay Comparison PNG, and `.glb`/`.obj` downloads.
+  - **Tab 2 — Multi-Seed Detail Arena**: Sweeps 2–4 seeds, ranks candidates by watertightness, normal richness & Chamfer fidelity, and renders a clay contact sheet.
+  - **Tab 3 — `128³` Voxel Anchor Inspector**: Visualizes occupied surface voxel coverage before diffusion to pick the ideal `num_latents` token count.
+  - **Tab 4 & Step 7 — Paired Batch Refinement**: Pairs `(image, coarse_mesh)` by stem from folders or `.zip`s, saves refined `.glb`s directly to Drive with skip-if-exists resume, emits `ultrashape_metrics.csv`, and packs a `ZIP_STORED` checkpoint archive.
+
+---
+
 ## SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SuGaR_Colab.ipynb)
@@ -2648,6 +2664,7 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | DeepMesh (551M DPO Artist Mesh, MIT/Apache-2.0) | [zhaorw02/DeepMesh](https://github.com/zhaorw02/DeepMesh) | [zzzrw/DeepMesh](https://huggingface.co/zzzrw/DeepMesh) | [arXiv 2503.15265](https://arxiv.org/abs/2503.15265) |
 | PartUV + High-to-Low PBR Baker (SIGGRAPH Asia 2025, Apache-2.0) | [EricWang12/PartUV](https://github.com/EricWang12/PartUV) | [mikaelaangel/partfield-ckpt](https://huggingface.co/mikaelaangel/partfield-ckpt) | [arXiv 2511.16659](https://arxiv.org/abs/2511.16659) |
 | All-Quad Retopology Studio (`QuadWild bi-MDF` + `Blender QuadriFlow` + `Instant Meshes`) | [mlstr0m/requad](https://github.com/mlstr0m/requad) · [cgg-bern/quadwild-bimdf](https://github.com/cgg-bern/quadwild-bimdf) · [wjakob/instant-meshes](https://github.com/wjakob/instant-meshes) | — | SIGGRAPH 2021 · SIGGRAPH Asia 2023 |
+| UltraShape 1.0 (3D Geometric Detail Refinement, ⚠️ territory-excluded) | [PKU-YuanGroup/UltraShape-1.0](https://github.com/PKU-YuanGroup/UltraShape-1.0) | [infinith/UltraShape](https://huggingface.co/infinith/UltraShape) · [facebook/dinov2-large](https://huggingface.co/facebook/dinov2-large) | [arXiv 2512.21185](https://arxiv.org/abs/2512.21185) |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
 | GauStudio | [GAP-LAB-CUHK-SZ/gaustudio](https://github.com/GAP-LAB-CUHK-SZ/gaustudio) | — | [arXiv 2403.19632](https://arxiv.org/abs/2403.19632) |
