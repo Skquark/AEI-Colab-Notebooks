@@ -32,6 +32,7 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [Make-It-Animatable (MIA v2 & v1) — Sub-Second 3D Character & 3DGS Auto-Rigging, Skinning & Mixamo Motion Studio (MIT)](#make-it-animatable-mia-v2--v1--sub-second-3d-character--3dgs-auto-rigging-skinning--mixamo-motion-studio-mit)
 - [HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) — Text-to-3D Human Motion, Multi-Action Choreography Sequencer & Audio-Beat-Synced Dance Studio](#hy-motion-10-lite-046b--10b--text-to-3d-human-motion-multi-action-choreography-sequencer--audio-beat-synced-dance-studio)
 - [Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` — Semantic 3D Mesh Part Segmentation, Amodal Part Completion & Exploded-View Kitbashing Studio](#hunyuan3d-part-p3-sam--x-part--partcrafter--semantic-3d-mesh-part-segmentation-amodal-part-completion--exploded-view-kitbashing-studio)
+- [Hunyuan BPT — Artist-Created 3D Retopology & Asset Optimization Studio (Tencent-Hunyuan, ⚠️ territory-excluded)](#hunyuan-bpt--artist-created-3d-retopology--asset-optimization-studio-tencent-hunyuan--territory-excluded)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
 - [GauStudio — 3DGS to Mesh via TSDF (MIT + INRIA mixed)](#gaustudio--3dgs-to-mesh-via-tsdf-mit--inria-mixed)
@@ -1425,6 +1426,23 @@ Decompose any fused 3D mesh (`.glb`, `.obj`, `.ply`, `.stl`) or 2D reference ima
 
 ---
 
+## Hunyuan BPT — Artist-Created 3D Retopology & Asset Optimization Studio (Tencent-Hunyuan, ⚠️ territory-excluded)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/Hunyuan-BPT_Colab.ipynb)
+
+> **⚠️ License notice:** Licensed under the **Tencent Hunyuan 3D 2.0 Community License Agreement** (free for research & commercial under 1M MAU; territory-excluded in the EU, UK, and South Korea).
+
+Convert dense AI-generated 3D meshes (`50k–500k+` messy marching-cubes triangles from `TRELLIS-2`, `Hunyuan3D-2.1`, `Hunyuan3D-Part`, or `TripoSplat`) into clean, **artist-created low-poly topology (up to `8,000+` faces)** via **Blocked and Patchified Tokenization** ([`Tencent-Hunyuan/bpt`](https://github.com/Tencent-Hunyuan/bpt), [`whaohan/bpt`](https://huggingface.co/whaohan/bpt), [`arXiv:2411.07025`](https://arxiv.org/abs/2411.07025)).
+
+- **Zero CUDA Compilation & Colab Hardening**: Installs lean inference dependencies (`x-transformers==1.26.6`, `pytorch-custom-utils==0.0.21`) in ~60–90 s (~12 GB VRAM FP16 on **L4** [recommended], **T4**, or **A100**), uses local NVMe SSD caching (`/content/bpt_weights` synced with Drive via `rsync`), adds PyTorch 2.6+ `weights_only=False` checkpoint loading, and filters degenerate zero-area face normals before 4,096-point sampling.
+- **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**:
+  - **Tab 1 — Artist Retopology Studio**: Cross-notebook Drive mesh picker (`AEI_3D_Out`) + official example GLBs, **Original World-Scale Restoration**, **Nearest-Surface Color / Texture Appearance Transfer**, before/after wireframe comparison PNG + 360° wireframe GIF, and geometric fidelity metrics (**Polygon Reduction %**, **Chamfer Distance**, **Hausdorff Distance**).
+  - **Tab 2 — Best-of-N Multi-Seed Retopology Arena**: Runs 2–4 seeds, ranks candidates by Chamfer & Hausdorff distance, renders a ranked wireframe contact sheet, and auto-exports the top winner.
+  - **Tab 3 — Point Cloud (`.npy` / `.ply`) $\rightarrow$ Artist Mesh**: Reconstructs clean low-poly topology directly from point clouds (with automatic local-PCA normal estimation when normals are missing).
+  - **Tab 4 & Step 7 — Headless Batch Optimizer**: Extract a `.zip` or point at a folder (`TRELLIS2_Batch`), optimize with skip-if-exists Drive resume, export `retopology_metrics.csv`, and pack an uncompressed (`ZIP_STORED`) checkpoint archive.
+
+---
+
 ## SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SuGaR_Colab.ipynb)
@@ -2554,6 +2572,7 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | Make-It-Animatable (MIA v2 & v1) | [jasongzy/Make-It-Animatable](https://github.com/jasongzy/Make-It-Animatable) | [jasongzy/Make-It-Animatable](https://huggingface.co/jasongzy/Make-It-Animatable) | [arXiv 2411.18197](https://arxiv.org/abs/2411.18197) |
 | HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) | [Tencent-Hunyuan/HY-Motion-1.0](https://github.com/Tencent-Hunyuan/HY-Motion-1.0) | [tencent/HY-Motion-1.0](https://huggingface.co/tencent/HY-Motion-1.0) · [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) · [openai/clip-vit-large-patch14](https://huggingface.co/openai/clip-vit-large-patch14) | [arXiv 2512.23464](https://arxiv.org/abs/2512.23464) |
 | Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` | [Tencent-Hunyuan/Hunyuan3D-Part](https://github.com/Tencent-Hunyuan/Hunyuan3D-Part) · [wgsxm/PartCrafter](https://github.com/wgsxm/PartCrafter) | [tencent/Hunyuan3D-Part](https://huggingface.co/tencent/Hunyuan3D-Part) · [facebook/sonata](https://huggingface.co/facebook/sonata) · [wgsxm/PartCrafter](https://huggingface.co/wgsxm/PartCrafter) | [arXiv 2509.06784](https://arxiv.org/abs/2509.06784) · [arXiv 2509.08643](https://arxiv.org/abs/2509.08643) |
+| Hunyuan BPT (Artist-Topology Retopology) | [Tencent-Hunyuan/bpt](https://github.com/Tencent-Hunyuan/bpt) | [whaohan/bpt](https://huggingface.co/whaohan/bpt) · [spaces/whaohan/bpt](https://huggingface.co/spaces/whaohan/bpt) | [arXiv 2411.07025](https://arxiv.org/abs/2411.07025) |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
 | GauStudio | [GAP-LAB-CUHK-SZ/gaustudio](https://github.com/GAP-LAB-CUHK-SZ/gaustudio) | — | [arXiv 2403.19632](https://arxiv.org/abs/2403.19632) |

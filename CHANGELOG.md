@@ -5,6 +5,17 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added Tencent Hunyuan BPT Artist-Topology 3D Retopology & Asset Optimization Studio (`Hunyuan-BPT_Colab.ipynb`) (Suite Now at 72 Notebooks)
+
+- **`Hunyuan-BPT_Colab.ipynb` (*Tencent Hunyuan BPT — Artist-Created 3D Retopology & Asset Optimization Studio*, `arXiv:2411.07025`)**:
+  - **Blocked and Patchified Tokenization (`whaohan/bpt` `bpt-8-16-500m.pt`, ~1.63 GB, FP16 ~12 GB VRAM)**: Regenerates dense marching-cubes / dual-contouring AI meshes (from `TRELLIS-2`, `Hunyuan3D-2.1`, `Hunyuan3D-Part`, `TripoSplat`) into clean `<8,000`-face artist-created topology on L4 (recommended), T4, or A100 with zero CUDA compilation (`x-transformers==1.26.6`, `pytorch-custom-utils==0.0.21`).
+  - **Colab Reliability Hardening**: Local NVMe SSD weight cache (`/content/bpt_weights` synced with Drive via `rsync`), PyTorch 2.6+ `weights_only=False` checkpoint fallback, degenerate zero-area face normal filtering before 4,096-point sampling, and automatic T4 (`sm_75`) vs L4/A100 (`sm_80+`) Flash SDP selection.
+  - **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**:
+    1. **Artist Retopology Studio**: Cross-notebook Drive mesh picker (`AEI_3D_Out`) + official Space example GLBs, **Original World-Scale Restoration**, **Nearest-Surface Color / Texture Transfer**, before/after wireframe comparison PNG + 360° wireframe GIF, and exact **Polygon Reduction %**, **Chamfer Distance**, and **Hausdorff Distance** metrics.
+    2. **Best-of-N Multi-Seed Retopology Arena**: Runs 2–4 seeds, ranks candidates by Chamfer & Hausdorff distance, renders a ranked wireframe contact sheet, and auto-exports the winner.
+    3. **Point Cloud (`.npy` / `.ply`) $\rightarrow$ Artist Mesh**: Direct point-cloud reconstruction with automatic local-PCA normal estimation when normals are absent.
+    4. **UI & Step 7 Headless Batch Optimizer**: Extracts `.zip` archives or folders, saves directly to Drive with skip-if-exists resume, writes `retopology_metrics.csv`, and packs an uncompressed (`ZIP_STORED`) checkpoint archive.
+
 ### Fixed & Hardened `TRELLIS-2_Colab.ipynb` from Live Production Runs
 
 - **Runtime Metadata & Fail-Fast Python 3.12 Guard**: Updated `metadata.colab.gpuType` to **`L4`**, added a prominent top banner instructing users to set **Runtime version `2026.7` (Python 3.12)** + **L4 GPU**, and added an immediate `sys.version_info[:2] != (3, 12)` guard at the top of Step 1.
