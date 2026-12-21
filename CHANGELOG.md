@@ -5,6 +5,15 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added Commercial-Friendly 3D Retopology & LOD Studios: `LATO-2_Colab.ipynb` (MIT) & `DeepMesh_Colab.ipynb` (MIT/Apache-2.0) (Suite Now at 74 Notebooks)
+
+- **`LATO-2_Colab.ipynb` (*LATO.2 — Controllable Vertex-Budget 3D Retopology, Game LOD Pyramid & Image2Mesh Studio*, `arXiv:2607.10623`, MIT)**:
+  - **Free Colab T4 Ready (`~8 GB VRAM`, `metadata.colab.gpuType = "T4"`)**: Reuses our Runtime `2026.7` (Python 3.12) + prebuilt `wheels-{t4,l4,a100}-v1.1` CUDA wheels + `xformers` + `mslk` stack with `SPARSE_BACKEND="torch"` and `EGL_PLATFORM="surfaceless"` (zero `spconv` build, zero headless Open3D hangs) and local NVMe caching (`/content/lato2_ckpt`).
+  - **Factorized `V-Flow` + `T-Flow` (`0x4c48/LATO.2` `v1.0+rl`, ~3.58 GB)**: Controllable vertex-budget Mesh2Mesh retopology (`200–5,000` verts), **1-Click 3-Tier Game LOD Pyramid (`LOD0/LOD1/LOD2`)**, **Direct `Image2Mesh`** (BiRefNet + TRELLIS SS-Flow + V-Flow + T-Flow), world-scale restoration, surface color transfer, **NMER % / BER % / Chamfer / Hausdorff** topology telemetry, and Step 7 headless `.zip` batching.
+- **`DeepMesh_Colab.ipynb` (*DeepMesh — DPO RL-Aligned Artist-Mesh Retopology Studio*, ICCV 2025, `arXiv:2503.15265`, MIT/Apache-2.0)**:
+  - **Free Colab T4 Ready (`~6–10 GB VRAM` in FP16, BF16 on L4/A100, Zero CUDA Compilation)**: Installs bit-accurate pure-PyTorch shims (`flash_attn_func` → PyTorch SDPA with KV-cache & sliding-window causal masks, pure-PyTorch RoPE, `FusedRMSNorm`, and `SwiGLU`) so `Diff_LLaMA_551M` (`zzzrw/DeepMesh/pytorch_model.bin`, ~3.63 GB) runs in-process without compiling `flash-attention` or using `torchrun`/`DDP`.
+  - **16,384-Point Clean Normal Conditioning + Native Parallel KV-Cache Best-of-N Arena**: Filters degenerate zero-area triangles before 16k sampling, runs `repeat_num = 1–4` parallel candidates in one GPU pass, auto-ranks winners by Chamfer Distance & NMER %, restores world scale, transfers source surface colors, supports `.npy`/`.ply` point clouds (with local-PCA normal estimation), and includes Step 7 headless batching.
+
 ### Added Tencent Hunyuan BPT Artist-Topology 3D Retopology & Asset Optimization Studio (`Hunyuan-BPT_Colab.ipynb`) (Suite Now at 72 Notebooks)
 
 - **`Hunyuan-BPT_Colab.ipynb` (*Tencent Hunyuan BPT — Artist-Created 3D Retopology & Asset Optimization Studio*, `arXiv:2411.07025`)**:

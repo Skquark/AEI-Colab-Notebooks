@@ -33,6 +33,8 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) — Text-to-3D Human Motion, Multi-Action Choreography Sequencer & Audio-Beat-Synced Dance Studio](#hy-motion-10-lite-046b--10b--text-to-3d-human-motion-multi-action-choreography-sequencer--audio-beat-synced-dance-studio)
 - [Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` — Semantic 3D Mesh Part Segmentation, Amodal Part Completion & Exploded-View Kitbashing Studio](#hunyuan3d-part-p3-sam--x-part--partcrafter--semantic-3d-mesh-part-segmentation-amodal-part-completion--exploded-view-kitbashing-studio)
 - [Hunyuan BPT — Artist-Created 3D Retopology & Asset Optimization Studio (Tencent-Hunyuan, ⚠️ territory-excluded)](#hunyuan-bpt--artist-created-3d-retopology--asset-optimization-studio-tencent-hunyuan--territory-excluded)
+- [LATO.2 — Controllable Vertex-Budget 3D Retopology, Game LOD Pyramid & Image2Mesh Studio (Meshy AI / HUST / TUM, MIT)](#lato2--controllable-vertex-budget-3d-retopology-game-lod-pyramid--image2mesh-studio-meshy-ai--hust--tum-mit)
+- [DeepMesh — DPO RL-Aligned Artist-Mesh Retopology Studio (Tsinghua / ShengShu, ICCV 2025, MIT/Apache-2.0)](#deepmesh--dpo-rl-aligned-artist-mesh-retopology-studio-tsinghua--shengshu-iccv-2025-mitapache-20)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
 - [GauStudio — 3DGS to Mesh via TSDF (MIT + INRIA mixed)](#gaustudio--3dgs-to-mesh-via-tsdf-mit--inria-mixed)
@@ -1443,6 +1445,34 @@ Convert dense AI-generated 3D meshes (`50k–500k+` messy marching-cubes triangl
 
 ---
 
+## LATO.2 — Controllable Vertex-Budget 3D Retopology, Game LOD Pyramid & Image2Mesh Studio (Meshy AI / HUST / TUM, MIT)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/LATO-2_Colab.ipynb)
+
+Factorized **Vertex Flow (`V-Flow`) + Topology Flow (`T-Flow`)** 3D artist-mesh retopology and generation ([`LoHhhha/LATO.2`](https://github.com/LoHhhha/LATO.2), [`0x4c48/LATO.2`](https://huggingface.co/0x4c48/LATO.2), [`arXiv:2607.10623`](https://arxiv.org/abs/2607.10623), **MIT License**). Runs in **~8 GB VRAM on a free Colab T4 GPU** (Runtime version **`2026.7`** / Python 3.12) using the `v1.0+rl` checkpoints (NMER `0.12%`, BER `0.99%`), `SPARSE_BACKEND="torch"`, `EGL_PLATFORM="surfaceless"`, and our prebuilt `wheels-t4-v1.1` / `wheels-l4-v1.1` / `wheels-a100-v1.1` CUDA wheels + `xformers` + `mslk`.
+
+- **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**:
+  - **Tab 1 — Mesh2Mesh Controllable Vertex-Budget Retopology**: Dial in an exact vertex budget (`200–5,000` verts) or relative scaler, restore original world coordinates, transfer source surface colors, and measure **Polygon Reduction %, Chamfer Distance, Hausdorff Distance, NMER %, and BER %**.
+  - **Tab 2 — 1-Click 3-Tier Game LOD Pyramid**: Generates **`LOD0` (Hero)**, **`LOD1` (Mid)**, and **`LOD2` (Low)** artist-topology tiers in one click and packages `Game_LOD_Pack.zip`.
+  - **Tab 3 — Direct `Image2Mesh`**: Single 2D image $\rightarrow$ `BiRefNet` $\rightarrow$ `TRELLIS` 64³ sparse structure $\rightarrow$ `V-Flow` $\rightarrow$ `T-Flow` artist mesh.
+  - **Tab 4 & Step 7 — Headless Batch Optimizer**: `.zip` or Drive folder batching with skip-if-exists resume, `lato2_metrics.csv`, and uncompressed `ZIP_STORED` checkpoints.
+
+---
+
+## DeepMesh — DPO RL-Aligned Artist-Mesh Retopology Studio (Tsinghua / ShengShu, ICCV 2025, MIT/Apache-2.0)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/DeepMesh_Colab.ipynb)
+
+DPO reinforcement-learning-aligned autoregressive artist-mesh generator ([`zhaorw02/DeepMesh`](https://github.com/zhaorw02/DeepMesh), [`zzzrw/DeepMesh`](https://huggingface.co/zzzrw/DeepMesh), [`arXiv:2503.15265`](https://arxiv.org/abs/2503.15265), **MIT / Apache-2.0 License**). Runs `Diff_LLaMA_551M` conditioned on **16,384 clean unit-normal points** directly on a **free Colab T4 (15 GB, ~6–10 GB VRAM in FP16)** or L4/A100 (BF16) with **zero CUDA compilation** thanks to bit-accurate pure-PyTorch shims (`flash_attn_func` → PyTorch SDPA, `apply_rotary_emb_func` → pure-PyTorch RoPE, `FusedRMSNorm`, and `SwiGLU`).
+
+- **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**:
+  - **Tab 1 — DeepMesh DPO Retopology Studio**: Cross-notebook Drive mesh picker (`AEI_3D_Out`) + bundled `examples/c1..c6.obj`, parallel `repeat_num` sampling with automatic Chamfer-ranked winner selection, world-scale restoration, surface color transfer, and NMER/BER/Chamfer/Hausdorff metrics.
+  - **Tab 2 — Parallel KV-Cache Multi-Candidate Arena (`repeat_num = 2–4`)**: Evaluates multiple parallel KV-cache candidates in one GPU pass with side-by-side contact sheet and leaderboard.
+  - **Tab 3 — 16,384-Point Cloud (`.npy` / `.ply`) $\rightarrow$ Artist Mesh** (with automatic local-PCA normal estimation).
+  - **Tab 4 & Step 7 — Headless Batch Optimizer**: `.zip` / folder batching with skip-if-exists Drive resume, `deepmesh_metrics.csv`, and `ZIP_STORED` checkpoints.
+
+---
+
 ## SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SuGaR_Colab.ipynb)
@@ -2573,6 +2603,8 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | HY-Motion 1.0 (`Lite 0.46B` & `1.0B`) | [Tencent-Hunyuan/HY-Motion-1.0](https://github.com/Tencent-Hunyuan/HY-Motion-1.0) | [tencent/HY-Motion-1.0](https://huggingface.co/tencent/HY-Motion-1.0) · [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) · [openai/clip-vit-large-patch14](https://huggingface.co/openai/clip-vit-large-patch14) | [arXiv 2512.23464](https://arxiv.org/abs/2512.23464) |
 | Hunyuan3D-Part (`P3-SAM` + `X-Part`) & `PartCrafter` | [Tencent-Hunyuan/Hunyuan3D-Part](https://github.com/Tencent-Hunyuan/Hunyuan3D-Part) · [wgsxm/PartCrafter](https://github.com/wgsxm/PartCrafter) | [tencent/Hunyuan3D-Part](https://huggingface.co/tencent/Hunyuan3D-Part) · [facebook/sonata](https://huggingface.co/facebook/sonata) · [wgsxm/PartCrafter](https://huggingface.co/wgsxm/PartCrafter) | [arXiv 2509.06784](https://arxiv.org/abs/2509.06784) · [arXiv 2509.08643](https://arxiv.org/abs/2509.08643) |
 | Hunyuan BPT (Artist-Topology Retopology) | [Tencent-Hunyuan/bpt](https://github.com/Tencent-Hunyuan/bpt) | [whaohan/bpt](https://huggingface.co/whaohan/bpt) · [spaces/whaohan/bpt](https://huggingface.co/spaces/whaohan/bpt) | [arXiv 2411.07025](https://arxiv.org/abs/2411.07025) |
+| LATO.2 (Vertex + Topology Flow, MIT) | [LoHhhha/LATO.2](https://github.com/LoHhhha/LATO.2) | [0x4c48/LATO.2](https://huggingface.co/0x4c48/LATO.2) · [spaces/0x4c48/lato2-mesh-generation](https://huggingface.co/spaces/0x4c48/lato2-mesh-generation) | [arXiv 2607.10623](https://arxiv.org/abs/2607.10623) |
+| DeepMesh (551M DPO Artist Mesh, MIT/Apache-2.0) | [zhaorw02/DeepMesh](https://github.com/zhaorw02/DeepMesh) | [zzzrw/DeepMesh](https://huggingface.co/zzzrw/DeepMesh) | [arXiv 2503.15265](https://arxiv.org/abs/2503.15265) |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
 | GauStudio | [GAP-LAB-CUHK-SZ/gaustudio](https://github.com/GAP-LAB-CUHK-SZ/gaustudio) | — | [arXiv 2403.19632](https://arxiv.org/abs/2403.19632) |
