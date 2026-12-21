@@ -38,6 +38,7 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [PartUV + High-to-Low PBR Texture Baker — Semantic UV Unwrapping & Game-Ready Asset Studio (SIGGRAPH Asia 2025, Apache-2.0)](#partuv--high-to-low-pbr-texture-baker--semantic-uv-unwrapping--game-ready-asset-studio-siggraph-asia-2025-apache-20)
 - [All-Quad Retopology Studio — Multi-Engine Field-Aligned Quad Remesher (`QuadWild bi-MDF` + `Blender 4.2 QuadriFlow` + `Instant Meshes` + `Catmull-Clark`)](#all-quad-retopology-studio--multi-engine-field-aligned-quad-remesher-quadwild-bi-mdf--blender-42-quadriflow--instant-meshes--catmull-clark)
 - [UltraShape 1.0 — High-Fidelity 3D Geometric Detail Refinement Studio (PKU-YuanGroup, ⚠️ territory-excluded)](#ultrashape-10--high-fidelity-3d-geometric-detail-refinement-studio-pku-yuangroup--territory-excluded)
+- [MeshCoder — 3D Mesh / Point Cloud to Editable Blender Python Procedural Code Studio (Shanghai AI Lab / Tsinghua, MIT code / CC-BY-NC-SA-4.0 weights)](#meshcoder--3d-mesh--point-cloud-to-editable-blender-python-procedural-code-studio-shanghai-ai-lab--tsinghua-mit-code--cc-by-nc-sa-40-weights)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
 - [GauStudio — 3DGS to Mesh via TSDF (MIT + INRIA mixed)](#gaustudio--3dgs-to-mesh-via-tsdf-mit--inria-mixed)
@@ -1530,6 +1531,21 @@ Scalable voxel-anchored 3D geometric super-resolution powered by **[`PKU-YuanGro
 
 ---
 
+## MeshCoder — 3D Mesh / Point Cloud to Editable Blender Python Procedural Code Studio (Shanghai AI Lab / Tsinghua, MIT code / CC-BY-NC-SA-4.0 weights)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/MeshCoder_Colab.ipynb)
+
+Reverse-engineers 3D meshes (`TRELLIS-2`, `Hunyuan3D-2.1`, `TripoSplat`, `Hunyuan3D-Part`, or `.ply`/`.npz` point clouds) into structured, part-segmented, human-editable **Blender Python scripts** using **[`InternRobotics/MeshCoder`](https://github.com/InternRobotics/MeshCoder)** ([`arXiv:2508.14879`](https://arxiv.org/abs/2508.14879), weights: **[`InternRobotics/MeshCoder`](https://huggingface.co/InternRobotics/MeshCoder)** — `Llama3.2-1B` + LoRA + Triplane ShapeTokenizer, gated `auto` on HF).
+
+- **Free Colab T4 Ready (`~6–8 GB VRAM`, Zero CUDA/C++ Compilation)**: Injects pure-PyTorch `torch_scatter` (`scatter_reduce_`) and batched `torch_cluster.fps` shims (no `pytorch3d`, `torch-scatter`, `torch-cluster`, or `xformers` builds!), and executes generated scripts inside Drive-cached portable **Headless Blender 4.2.3 LTS** (shared with `PartUV_PBR_Baker` & `All-Quad_Retopology` — zero `bpy==4.0.0` Python-3.10 lock-in).
+- **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**:
+  - **Tab 1 — Mesh → Blender Python Studio + Live Interactive Editor**: Cross-notebook Drive mesh picker (`AEI_3D_Out`), OOD `zero_out_normals=True` mode, syntax-highlighted editable Python script editor with **▶ Re-Run Edited Code Live in Headless Blender 4.2**, Semantic Part Inventory table, 3-Panel Reconstruction Report PNG (Original | Reconstructed | Deviation), and **Standalone `.py`** (with inlined `bpy_lib` helpers), **Native `.blend`**, and **`.glb`** exports.
+  - **Tab 2 — Best-of-N Code Synthesis Arena**: Compares greedy + sampled seeds, executes all in Blender, and ranks by execution success & Chamfer fidelity.
+  - **Tab 3 — Standalone Blender Python Sandbox**: Execute and export any custom Blender Python / `bpy_lib` script live.
+  - **Tab 4 & Step 7 — Batch Mesh-to-Code Pipeline**: Batch-converts folders or `.zip`s into editable `.py` + `.blend` + `.glb` with skip-if-exists resume, `meshcoder_metrics.csv`, and `ZIP_STORED` checkpoint archives.
+
+---
+
 ## SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SuGaR_Colab.ipynb)
@@ -2665,6 +2681,7 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | PartUV + High-to-Low PBR Baker (SIGGRAPH Asia 2025, Apache-2.0) | [EricWang12/PartUV](https://github.com/EricWang12/PartUV) | [mikaelaangel/partfield-ckpt](https://huggingface.co/mikaelaangel/partfield-ckpt) | [arXiv 2511.16659](https://arxiv.org/abs/2511.16659) |
 | All-Quad Retopology Studio (`QuadWild bi-MDF` + `Blender QuadriFlow` + `Instant Meshes`) | [mlstr0m/requad](https://github.com/mlstr0m/requad) · [cgg-bern/quadwild-bimdf](https://github.com/cgg-bern/quadwild-bimdf) · [wjakob/instant-meshes](https://github.com/wjakob/instant-meshes) | — | SIGGRAPH 2021 · SIGGRAPH Asia 2023 |
 | UltraShape 1.0 (3D Geometric Detail Refinement, ⚠️ territory-excluded) | [PKU-YuanGroup/UltraShape-1.0](https://github.com/PKU-YuanGroup/UltraShape-1.0) | [infinith/UltraShape](https://huggingface.co/infinith/UltraShape) · [facebook/dinov2-large](https://huggingface.co/facebook/dinov2-large) | [arXiv 2512.21185](https://arxiv.org/abs/2512.21185) |
+| MeshCoder (3D Mesh → Editable Blender Python Code) | [InternRobotics/MeshCoder](https://github.com/InternRobotics/MeshCoder) | [InternRobotics/MeshCoder](https://huggingface.co/InternRobotics/MeshCoder) | [arXiv 2508.14879](https://arxiv.org/abs/2508.14879) |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
 | GauStudio | [GAP-LAB-CUHK-SZ/gaustudio](https://github.com/GAP-LAB-CUHK-SZ/gaustudio) | — | [arXiv 2403.19632](https://arxiv.org/abs/2403.19632) |

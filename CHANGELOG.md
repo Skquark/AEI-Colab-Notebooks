@@ -5,6 +5,13 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added `MeshCoder_Colab.ipynb` — 3D Mesh / Point Cloud to Editable Blender Python Procedural Code Studio (Suite Now at 78 Notebooks)
+
+- **`MeshCoder_Colab.ipynb` (*MeshCoder — LLM-Powered 3D Mesh to Editable Blender Python Code Studio*, `InternRobotics/MeshCoder`, `arXiv:2508.14879`, MIT code / CC-BY-NC-SA-4.0 weights)**:
+  - **Free Colab T4 Ready (`~6–8 GB VRAM`, Zero C++/CUDA Compilation)**: Runs `Llama3.2-1B` + LoRA (`adapter_model.safetensors`) + Triplane `ShapeTokenizer` (`shape_tokenizer.pt`) in FP16/BF16 with pure-PyTorch `torch_scatter` (`scatter_reduce_`) and batched `torch_cluster.fps` shims (eliminating `pytorch3d`, `torch-scatter`, `torch-cluster`, and `xformers` builds), synced from Drive to local NVMe SSD (`/content/meshcoder_local`).
+  - **Live Headless Blender 4.2.3 LTS Execution & Interactive Code Editor**: Reuses the shared Drive-cached portable Blender 4.2.3 LTS tarball (`AEI_3D_Cache/Blender/`, eliminating legacy Python-3.10 `bpy==4.0.0` lock-in) to execute generated `bpy_lib` scripts live, lets users edit dimensions/parts directly in Gradio's Python code editor and re-run in ~2 seconds, and exports **Standalone `.py`** (inlined `bpy_lib` helpers), **Native `.blend`**, **`.glb`**, and **`.obj`**.
+  - **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**: Mesh → Blender Code + Live Editor (with Semantic Part Inventory & 3-Panel Reconstruction Report PNG), **Best-of-N Code Synthesis Arena**, **Standalone Blender Python Sandbox**, and Step 7 headless batch conversion with skip-if-exists resume, `meshcoder_metrics.csv`, and `ZIP_STORED` checkpoints.
+
 ### Added `UltraShape-1.0_Colab.ipynb` — High-Fidelity 3D Geometric Detail Refinement Studio (Suite Now at 77 Notebooks)
 
 - **`UltraShape-1.0_Colab.ipynb` (*UltraShape 1.0 — Scalable Voxel-Anchored 3D Geometric Refinement Studio*, `PKU-YuanGroup/UltraShape-1.0`, `arXiv:2512.21185`, ⚠️ Tencent Hunyuan 3D 2.1 Community License)**:

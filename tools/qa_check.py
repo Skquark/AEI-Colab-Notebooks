@@ -57,6 +57,7 @@ NOTEBOOKS = [
     ('LongCat-Video-Avatar-1.5_Colab.ipynb', 'authored'),
     ('MMAudio_Colab.ipynb',          'authored'),
     ('Make-It-Animatable_Colab.ipynb', 'authored'),
+    ('MeshCoder_Colab.ipynb',        'authored'),
     ('Mesh_Optimizer_Colab.ipynb',   'authored'),
     ('LTX-2-5_ComfyUI_Colab.ipynb',  'authored'),
     ('MiniMax-H3_Colab.ipynb',       'authored'),
