@@ -5,6 +5,13 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added `All-Quad_Retopology_Colab.ipynb` — Multi-Engine All-Quad Retopology Studio (Suite Now at 76 Notebooks)
+
+- **`All-Quad_Retopology_Colab.ipynb` (*Multi-Engine Field-Aligned All-Quad Retopology Studio*, Free Colab T4 / CPU Ready, Zero C++ Compilation)**:
+  - **4 Complementary Prebuilt All-Quad Engines**: Unites **`QuadWild bi-MDF`** (`mlstr0m/requad` `v0.11.3` / `cgg-bern/quadwild-bimdf` prebuilt Linux x86-64 binaries cached on Drive with iterative `scaleFact` quad-budget calibration and `Basic` / `Mechanical` / `Organic` presets), **Headless Blender 4.2 LTS `QuadriFlow`** (reusing the Drive-cached Blender 4.2 tarball with automatic manifold Voxel Repair + Shrinkwrap re-projection), **`Instant Meshes`** (`pynanoinstantmeshes` `0.0.3` prebuilt `cp312-abi3-manylinux` wheel), and a built-in **Adaptive Tri-to-Quad Pairing + 1-Click Catmull-Clark SubD (100.0% Pure Quads)** engine.
+  - **Quad-Native Exports & 4-Panel Topology Diagnostics**: Preserves intact quad topology via **True Quad `.obj`** (`f v1 v2 v3 v4` + transferred UVs/normals), native **`.blend`**, and a **Quad-Wireframe Preview `.glb`** (no hidden triangle diagonals), plus a 4-panel dark-mode diagnostic PNG (**True Quad Wireframe**, **Extraordinary Pole Map `v=3/5/6+`**, **90° Corner-Angle Quality Heatmap**, and **Surface Deviation Heatmap**) and composite Studio Quad Quality Score.
+  - **5-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**: Single-Mesh All-Quad Studio (with Symmetry Mirror Weld `X/Y/Z`, Taubin Relax & Shrinkwrap), **Multi-Engine All-Quad Arena** (side-by-side ranking + wireframe contact sheet), **3-Tier All-Quad LOD Pyramid (`LOD0/LOD1/LOD2`)**, **Quad Topology Inspector & SubD Refiner**, and Step 7 headless folder/`.zip` batching with skip-if-exists resume, `allquad_metrics.csv`, and `ZIP_STORED` checkpoints.
+
 ### Added `PartUV_PBR_Baker_Colab.ipynb` — Neural Semantic UV Unwrapping, Multi-Tile UDIM Packer, Auto-Cage PBR Baker & AI PBR Upscaler (Suite Now at 75 Notebooks)
 
 - **`PartUV_PBR_Baker_Colab.ipynb` (*PartUV + Multi-UDIM + High-to-Low PBR Texture Baker & Real-ESRGAN PBR Upscaler*, SIGGRAPH Asia 2025, `arXiv:2511.16659`, Apache-2.0)**:

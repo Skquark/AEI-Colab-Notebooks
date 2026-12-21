@@ -24,6 +24,7 @@ import ast, json, os, re, sys
 # (notebook, kind) -- kind is 'authored' (must be clean) or 'preexisting' (skip fail check)
 NOTEBOOKS = [
     ('ACE-Step_Colab.ipynb',         'authored'),
+    ('All-Quad_Retopology_Colab.ipynb', 'authored'),
     ('AudioX-Turbo_Colab.ipynb',     'authored'),
     ('Audio_PostProcessor_Colab.ipynb', 'authored'),
     ('Asset_Library_Browser_Colab.ipynb', 'authored'),

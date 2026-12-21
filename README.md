@@ -36,6 +36,7 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [LATO.2 — Controllable Vertex-Budget 3D Retopology, Game LOD Pyramid & Image2Mesh Studio (Meshy AI / HUST / TUM, MIT)](#lato2--controllable-vertex-budget-3d-retopology-game-lod-pyramid--image2mesh-studio-meshy-ai--hust--tum-mit)
 - [DeepMesh — DPO RL-Aligned Artist-Mesh Retopology Studio (Tsinghua / ShengShu, ICCV 2025, MIT/Apache-2.0)](#deepmesh--dpo-rl-aligned-artist-mesh-retopology-studio-tsinghua--shengshu-iccv-2025-mitapache-20)
 - [PartUV + High-to-Low PBR Texture Baker — Semantic UV Unwrapping & Game-Ready Asset Studio (SIGGRAPH Asia 2025, Apache-2.0)](#partuv--high-to-low-pbr-texture-baker--semantic-uv-unwrapping--game-ready-asset-studio-siggraph-asia-2025-apache-20)
+- [All-Quad Retopology Studio — Multi-Engine Field-Aligned Quad Remesher (`QuadWild bi-MDF` + `Blender 4.2 QuadriFlow` + `Instant Meshes` + `Catmull-Clark`)](#all-quad-retopology-studio--multi-engine-field-aligned-quad-remesher-quadwild-bi-mdf--blender-42-quadriflow--instant-meshes--catmull-clark)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
 - [GauStudio — 3DGS to Mesh via TSDF (MIT + INRIA mixed)](#gaustudio--3dgs-to-mesh-via-tsdf-mit--inria-mixed)
@@ -1492,6 +1493,27 @@ Closes the final gap between high-poly AI generation (`TRELLIS-2`, `Hunyuan3D-2.
 
 ---
 
+## All-Quad Retopology Studio — Multi-Engine Field-Aligned Quad Remesher (`QuadWild bi-MDF` + `Blender 4.2 QuadriFlow` + `Instant Meshes` + `Catmull-Clark`)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/All-Quad_Retopology_Colab.ipynb)
+
+Converts dense AI triangle soups (`TRELLIS-2`, `Hunyuan3D-2.1`, `TripoSplat`, scans, sculpts) into clean, edge-loop-aligned **All-Quad** topology for animation, SubD sculpting, hard-surface beveling, and ZBrush/Maya/Blender pipelines — **zero C++ compilation** on Free Colab **T4 or CPU** runtimes.
+
+- **4 Complementary Zero-Compile All-Quad Engines**:
+  1. **`QuadWild bi-MDF`** ([`mlstr0m/requad`](https://github.com/mlstr0m/requad) `v0.11.3` / [`cgg-bern/quadwild-bimdf`](https://github.com/cgg-bern/quadwild-bimdf), SIGGRAPH 2021 + SIGGRAPH Asia 2023) — Prebuilt Linux x86-64 binaries cached on Drive (`AEI_3D_Cache/AllQuad/`), sharp-feature snapping (`Basic` / `Mechanical` / `Organic` presets), and iterative `scaleFact` budget calibration (~5% quad-count accuracy).
+  2. **Headless Blender 4.2 LTS `QuadriFlow`** — Reuses the Drive-cached Blender 4.2.3 LTS tarball from `PartUV_PBR_Baker` with automatic manifold Voxel Repair + Shrinkwrap re-projection for 100% pure watertight quads on organic characters & sculpts.
+  3. **`Instant Meshes`** (`pynanoinstantmeshes` `0.0.3`, BSD-3, prebuilt `cp312-abi3-manylinux` wheel) — Sub-second (<1 s) field-aligned remeshing with hard-surface crease-angle locking.
+  4. **Adaptive Tri-to-Quad Pairing + 1-Click Catmull-Clark SubD** — Built-in pure-Python fallback & guaranteed **100.0% Pure-Quad** conversion.
+- **Quad-Native Exports + 4-Panel Topology Diagnostics**: Exports **True Quad `.obj`** (`f v1 v2 v3 v4` with preserved quad edge loops + transferred UVs/normals), native **`.blend`**, and a **Quad-Wireframe Preview `.glb`**, paired with a 4-panel diagnostic PNG (**True Quad Wireframe**, **Extraordinary Pole Map `v=3/5/6+`**, **90° Corner-Angle Heatmap**, and **Surface Deviation Heatmap**).
+- **5-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**:
+  - **Tab 1 — All-Quad Studio**: Cross-notebook Drive mesh picker (`AEI_3D_Out`), Symmetry Mirror Weld (`X/Y/Z`), Taubin Relax & Shrinkwrap Re-Projection, and optional 1-click Catmull-Clark 100% Pure-Quad SubD.
+  - **Tab 2 — Multi-Engine All-Quad Arena**: Runs all available engines side-by-side at matched budgets, ranks them by Studio Quad Quality Score, renders a wireframe contact sheet, and exports the winner.
+  - **Tab 3 — Multi-Resolution All-Quad LOD Pyramid (`LOD0 / LOD1 / LOD2`)**: Reuses QuadWild's cached Step-1 patch layout to rapidly emit 3 consistent quad LOD tiers + `lod_metrics.csv` + `.zip` pack.
+  - **Tab 4 — Quad Inspector, Repair & SubD Refiner**: Audits any `.obj`/`.ply`/`.glb` mesh for poles, corner angles, and non-manifold edges, with 1-click Catmull-Clark, Symmetry Mirror Weld, and Taubin Relax.
+  - **Tab 5 & Step 7 — Headless Batch Pipeline**: Folder or `.zip` batch conversion with skip-if-exists resume, `allquad_metrics.csv`, and `ZIP_STORED` checkpoint archives.
+
+---
+
 ## SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SuGaR_Colab.ipynb)
@@ -2625,6 +2647,7 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | LATO.2 (Vertex + Topology Flow, MIT) | [LoHhhha/LATO.2](https://github.com/LoHhhha/LATO.2) | [0x4c48/LATO.2](https://huggingface.co/0x4c48/LATO.2) · [spaces/0x4c48/lato2-mesh-generation](https://huggingface.co/spaces/0x4c48/lato2-mesh-generation) | [arXiv 2607.10623](https://arxiv.org/abs/2607.10623) |
 | DeepMesh (551M DPO Artist Mesh, MIT/Apache-2.0) | [zhaorw02/DeepMesh](https://github.com/zhaorw02/DeepMesh) | [zzzrw/DeepMesh](https://huggingface.co/zzzrw/DeepMesh) | [arXiv 2503.15265](https://arxiv.org/abs/2503.15265) |
 | PartUV + High-to-Low PBR Baker (SIGGRAPH Asia 2025, Apache-2.0) | [EricWang12/PartUV](https://github.com/EricWang12/PartUV) | [mikaelaangel/partfield-ckpt](https://huggingface.co/mikaelaangel/partfield-ckpt) | [arXiv 2511.16659](https://arxiv.org/abs/2511.16659) |
+| All-Quad Retopology Studio (`QuadWild bi-MDF` + `Blender QuadriFlow` + `Instant Meshes`) | [mlstr0m/requad](https://github.com/mlstr0m/requad) · [cgg-bern/quadwild-bimdf](https://github.com/cgg-bern/quadwild-bimdf) · [wjakob/instant-meshes](https://github.com/wjakob/instant-meshes) | — | SIGGRAPH 2021 · SIGGRAPH Asia 2023 |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
 | GauStudio | [GAP-LAB-CUHK-SZ/gaustudio](https://github.com/GAP-LAB-CUHK-SZ/gaustudio) | — | [arXiv 2403.19632](https://arxiv.org/abs/2403.19632) |
