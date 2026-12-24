@@ -5,6 +5,13 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added `SQuadGen_Colab.ipynb` — SIGGRAPH 2026 Neural Simple Quad Layout Diffusion Studio (Suite Now at 79 Notebooks)
+
+- **`SQuadGen_Colab.ipynb` (*SQuadGen — Generating Simple Quad Layouts via Chart Distance Fields*, SIGGRAPH 2026, `microsoft/SQuadGen`, `arXiv:2604.27329`, MIT)**:
+  - **Free Colab T4 Ready (`~5–7 GB VRAM`, Zero CUDA Extension Builds)**: Downloads `sqvae_geomae.safetensors` (`889 MB`, 222M params) and `sqdiffuse.safetensors` (`3.21 GB`, 802M params) to Drive + local NVMe SSD (`/content/squadgen_local`), injects pure-PyTorch `torch_cluster.fps` and lazy `ocnn`/`nvdiffrast` stubs, and compiles/caches self-contained **`QuadTools`** (`QuadExtraction`, `QuadQuality`, `libQuadTools.so` — zero CGAL/Boost/Gurobi!) on Google Drive (`AEI_3D_Cache/SQuadGen/QuadTools_bin/`).
+  - **Generative Artist Quad Layouts + Official Loop Simplicity Telemetry (`FratioN` / `EratioN`)**: Predicts continuous Chart Distance Fields (CDF/DCDF) with Spatial Latent Smoothing, extracts quad-native `.obj` / `.ply` + CDF `.glb` + Quad Wireframe `.glb`, evaluates SIGGRAPH 2026 face-loop/edge-loop simplicity (`FratioN` / `EratioN`) alongside Quad %, Valence-4 %, Extraordinary Poles & 90° Corner Angles, and renders a 4-panel diagnostic PNG.
+  - **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**: Neural Quad Layout Studio, **Multi-Layout Diffusion Diversity Arena** (sampling & ranking 2–4 distinct artist layouts on the same mesh), **Loop Simplicity Auditor**, and Step 7 headless batch synthesis with skip-if-exists resume, `squadgen_metrics.csv`, and `ZIP_STORED` checkpoints.
+
 ### Added `MeshCoder_Colab.ipynb` — 3D Mesh / Point Cloud to Editable Blender Python Procedural Code Studio (Suite Now at 78 Notebooks)
 
 - **`MeshCoder_Colab.ipynb` (*MeshCoder — LLM-Powered 3D Mesh to Editable Blender Python Code Studio*, `InternRobotics/MeshCoder`, `arXiv:2508.14879`, MIT code / CC-BY-NC-SA-4.0 weights)**:

@@ -82,6 +82,7 @@ NOTEBOOKS = [
     ('Seed-VC_Colab.ipynb',          'authored'),
     ('SeedVR2_Colab.ipynb',          'authored'),
     ('SkinTokens_Colab.ipynb',       'authored'),
+    ('SQuadGen_Colab.ipynb',         'authored'),
     ('Stable-Audio-3_Colab.ipynb',   'authored'),
     ('Supertonic-3_Colab.ipynb',     'authored'),
     ('SuGaR_Colab.ipynb',            'authored'),

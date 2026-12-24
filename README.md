@@ -39,6 +39,7 @@ See [LICENSE](LICENSE) for terms. [CONTRIBUTING.md](CONTRIBUTING.md) for how to 
 - [All-Quad Retopology Studio — Multi-Engine Field-Aligned Quad Remesher (`QuadWild bi-MDF` + `Blender 4.2 QuadriFlow` + `Instant Meshes` + `Catmull-Clark`)](#all-quad-retopology-studio--multi-engine-field-aligned-quad-remesher-quadwild-bi-mdf--blender-42-quadriflow--instant-meshes--catmull-clark)
 - [UltraShape 1.0 — High-Fidelity 3D Geometric Detail Refinement Studio (PKU-YuanGroup, ⚠️ territory-excluded)](#ultrashape-10--high-fidelity-3d-geometric-detail-refinement-studio-pku-yuangroup--territory-excluded)
 - [MeshCoder — 3D Mesh / Point Cloud to Editable Blender Python Procedural Code Studio (Shanghai AI Lab / Tsinghua, MIT code / CC-BY-NC-SA-4.0 weights)](#meshcoder--3d-mesh--point-cloud-to-editable-blender-python-procedural-code-studio-shanghai-ai-lab--tsinghua-mit-code--cc-by-nc-sa-40-weights)
+- [SQuadGen — SIGGRAPH 2026 Neural Simple Quad Layout Diffusion Studio (Microsoft Research Asia / Tsinghua, MIT)](#squadgen--siggraph-2026-neural-simple-quad-layout-diffusion-studio-microsoft-research-asia--tsinghua-mit)
 - [Qwen-Image-2.1 & Turbo + BiRefNet-HR — 8-Step 2K Text-to-Image, Native RGBA, Multi-Reference Editing & 3D/Avatar Turnaround Studio](#qwen-image-21--turbo--birefnet-hr--8-step-2k-text-to-image-native-rgba-multi-reference-editing--3davatar-turnaround-studio)
 - [SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)](#sugar--surface-aligned-3dgs-to-mesh-inria-non-commercial)
 - [GauStudio — 3DGS to Mesh via TSDF (MIT + INRIA mixed)](#gaustudio--3dgs-to-mesh-via-tsdf-mit--inria-mixed)
@@ -1546,6 +1547,21 @@ Reverse-engineers 3D meshes (`TRELLIS-2`, `Hunyuan3D-2.1`, `TripoSplat`, `Hunyua
 
 ---
 
+## SQuadGen — SIGGRAPH 2026 Neural Simple Quad Layout Diffusion Studio (Microsoft Research Asia / Tsinghua, MIT)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SQuadGen_Colab.ipynb)
+
+Generative artist-style quad layout synthesis via **Chart Distance Fields (CDF / DCDF)** powered by **[`microsoft/SQuadGen`](https://github.com/microsoft/SQuadGen)** (**SIGGRAPH 2026**, [`arXiv:2604.27329`](https://arxiv.org/abs/2604.27329), weights: **[`microsoft/SQuadGen`](https://huggingface.co/microsoft/SQuadGen)**, **100% MIT License**). Combines an **802M Latent Diffusion Transformer (`SQ-Diffuse`)** + **222M Joint Autoencoder (`SQ-VAE + Geom-AE`)** to generate multiple diverse, loop-simple artist quad layouts on any 3D triangle mesh.
+
+- **Free Colab T4 Ready (`~5–7 GB VRAM`, Zero CUDA Extension Builds)**: Total weights are only `4.10 GB` (`sqvae_geomae.safetensors` `889 MB` + `sqdiffuse.safetensors` `3.21 GB`), synced from Drive to local NVMe SSD (`/content/squadgen_local`); injects pure-PyTorch `torch_cluster.fps` and lazy `ocnn`/`nvdiffrast` stubs; builds & caches self-contained **`QuadTools`** (`QuadExtraction`, `QuadQuality`, `libQuadTools.so` — zero CGAL/Boost/Gurobi!) on Google Drive (`AEI_3D_Cache/SQuadGen/QuadTools_bin/`) for `<1s` restore across sessions.
+- **4-Tab Gradio 5.49.1 Studio + Step 7 Headless Batch**:
+  - **Tab 1 — Neural Quad Layout Studio**: Cross-notebook Drive mesh picker (`AEI_3D_Out`), `4096`/`8192` token resolution, Spatial Latent Smoothing, `QuadExtraction` tuning, dual 3D viewers (**Predicted CDF Chart Field** & **Extracted Simple Quad Wireframe**), official SIGGRAPH 2026 **Loop Simplicity (`FratioN` / `EratioN`)** + Pole/Angle 4-Panel PNG, and **True Quad `.obj` / `.ply`** exports.
+  - **Tab 2 — Multi-Layout Diffusion Diversity Arena (`n_gen = 2..4`)**: Samples multiple distinct artist quad layouts on the same mesh, ranks them by Loop Simplicity & Valence-4 %, renders a side-by-side contact sheet, and downloads the winner.
+  - **Tab 3 — Loop Simplicity Auditor**: Runs `QuadQuality` (`FratioN`/`EratioN`) + pole & corner-angle audits on any uploaded `.obj`/`.ply` quad mesh.
+  - **Tab 4 & Step 7 — Batch Neural Quad Pipeline**: Batch-synthesizes quad layouts from folders or `.zip`s with skip-if-exists resume, `squadgen_metrics.csv`, and `ZIP_STORED` checkpoint archives.
+
+---
+
 ## SuGaR — Surface-Aligned 3DGS to Mesh (INRIA, non-commercial)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Skquark/AEI-Colab-Notebooks/blob/main/SuGaR_Colab.ipynb)
@@ -2682,6 +2698,7 @@ Every model in this repo is the work of its respective authors. We just wrap the
 | All-Quad Retopology Studio (`QuadWild bi-MDF` + `Blender QuadriFlow` + `Instant Meshes`) | [mlstr0m/requad](https://github.com/mlstr0m/requad) · [cgg-bern/quadwild-bimdf](https://github.com/cgg-bern/quadwild-bimdf) · [wjakob/instant-meshes](https://github.com/wjakob/instant-meshes) | — | SIGGRAPH 2021 · SIGGRAPH Asia 2023 |
 | UltraShape 1.0 (3D Geometric Detail Refinement, ⚠️ territory-excluded) | [PKU-YuanGroup/UltraShape-1.0](https://github.com/PKU-YuanGroup/UltraShape-1.0) | [infinith/UltraShape](https://huggingface.co/infinith/UltraShape) · [facebook/dinov2-large](https://huggingface.co/facebook/dinov2-large) | [arXiv 2512.21185](https://arxiv.org/abs/2512.21185) |
 | MeshCoder (3D Mesh → Editable Blender Python Code) | [InternRobotics/MeshCoder](https://github.com/InternRobotics/MeshCoder) | [InternRobotics/MeshCoder](https://huggingface.co/InternRobotics/MeshCoder) | [arXiv 2508.14879](https://arxiv.org/abs/2508.14879) |
+| SQuadGen (SIGGRAPH 2026 Neural Simple Quad Layouts, MIT) | [microsoft/SQuadGen](https://github.com/microsoft/SQuadGen) · [xueyuhanlang/QuadTools4SquadGen](https://github.com/xueyuhanlang/QuadTools4SquadGen) | [microsoft/SQuadGen](https://huggingface.co/microsoft/SQuadGen) | [arXiv 2604.27329](https://arxiv.org/abs/2604.27329) |
 | Qwen-Image-2.1 & Turbo + BiRefNet-HR | [QwenLM/Qwen-Image](https://github.com/QwenLM) · [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | [Qwen/Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) · [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) · [ZhengPeng7/BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | — |
 | SuGaR | [Anttwo/SuGaR](https://github.com/Anttwo/SuGaR) | — | [arXiv 2311.12775](https://arxiv.org/abs/2311.12775) |
 | GauStudio | [GAP-LAB-CUHK-SZ/gaustudio](https://github.com/GAP-LAB-CUHK-SZ/gaustudio) | — | [arXiv 2403.19632](https://arxiv.org/abs/2403.19632) |
